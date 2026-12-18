@@ -1,8 +1,12 @@
 import psutil
 
-memory = psutil.virtual_memory()
+def get_memory_info():
+    memory = psutil.virtual_memory()
 
-print(f"Total RAM: {memory.total / (1024 ** 3):.2f} GB")
-print(f"Used RAM: {memory.used / (1024 ** 3):.2f} GB")
-print(f"Available RAM: {memory.available / (1024 ** 3):.2f} GB")
-print(f"RAM Percentage: {memory.percent}%")
+    memory_info = {
+        "Total RAM (GB)": round(memory.total / (1024 ** 3), 2),
+        "Used RAM (GB)": round(memory.used / (1024 ** 3), 2),
+        "Available RAM (GB)": round(memory.available / (1024 ** 3), 2),
+        "RAM Percentage": memory.percent
+    }
+    return memory_info
