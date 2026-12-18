@@ -1,8 +1,16 @@
+
 import psutil
 
-disk = psutil.disk_usage("C:\\")
 
-print(f"Total disk space: {disk.total / (1024 ** 3):.2f} GB")
-print(f"Used disk space: {disk.used / (1024 ** 3):.2f} GB")
-print(f"Free disk space: {disk.free / (1024 ** 3):.2f} GB")
-print(f"Disk usage: {disk.percent}%")
+def get_disk_info():
+
+    disk = psutil.disk_usage("C:\\")
+
+    disk_info = {
+        "Total Disk Space (GB)": round(disk.total / (1024 ** 3), 2),
+        "Used Disk Space (GB)": round(disk.used / (1024 ** 3), 2),
+        "Free Disk Space (GB)": round(disk.free / (1024 ** 3), 2),
+        "Disk Usage": disk.percent
+    }
+
+    return disk_info
