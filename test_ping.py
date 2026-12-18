@@ -7,3 +7,4 @@ result = subprocess.run(
 )
 
 print(result.stdout)
+print(f"Return code: {result.returncode}")
