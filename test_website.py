@@ -1,10 +1,8 @@
-import requests
+from websites import check_website
 
 url = "https://www.google.com"
 
-response = requests.get(url, timeout=5)
+info = check_website(url)
 
-print(f"Website: {url}")
-print(f"Status Code: {response.status_code}")
-print(f"Response Time: {response.elapsed.total_seconds()} seconds")
-print(f"Final URL: {response.url}")
+for key, value in info.items():
+    print(f"{key}: {value}")
