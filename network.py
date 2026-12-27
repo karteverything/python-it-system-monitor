@@ -35,5 +35,22 @@ def get_network_interfaces():
             "Is Up": stats.isup if stats else False, 
             "IPv4 Addresses": ipv4_addresses
         }
-        
+
     return network_info
+
+def check_internet_connection():
+    host = "1.1.1.1"
+    port = 443
+
+    try:
+        connection = socket.create_connection(
+            (host, port),
+            timeout=5
+        )
+
+        connection.close()
+
+        return True
+
+    except OSError:
+        return False
