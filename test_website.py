@@ -1,6 +1,6 @@
 import requests
 
-url = "https://ww.google.com"
+url = "https://www.google.com"
 
 response = requests.get(url, timeout=5)
 
