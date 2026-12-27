@@ -17,4 +17,7 @@ def check_website(url):
         return website_info
 
     except requests.exceptions.RequestException as error:
-        return "Webite cannot be reached. Try again"
+        return {
+            "URL": url,
+            "Error": str(error)
+        }
