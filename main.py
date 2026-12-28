@@ -12,11 +12,20 @@ from network import (
 from websites import check_website
 from report import generate_report
 
+def sately_run(function, *args):
+    try:
+        return function(*args)
+
+    except Exception as error:
+        print(f"Error running {function.__name__}: {error}")
+        return {
+            "Error": str(error)
+        }
+
 system = get_system_info()
 cpu = get_cpu_info()
 memory = get_memory_info()
 disk = get_disk_info()
-
 internet = check_internet_connection()
 ping = ping_host("google.com")
 interfaces = get_network_interfaces()
