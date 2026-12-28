@@ -56,14 +56,11 @@ def check_internet_connection():
     port = 443
 
     try:
-        connection = socket.create_connection(
+        with socket.create_connection(
             (host, port),
             timeout=5
-        )
+        ): 
+            return True
 
-        connection.close()
-
-        return True
-
-    except OSError:
+    except (socket.timeout, OSError):
         return False
