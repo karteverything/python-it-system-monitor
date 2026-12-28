@@ -47,8 +47,11 @@ else:
 
 print("\n========== PING TEST ==========")
 print(f"Hostname: {ping['Hostname']}")
-print(ping["Ping Output"])
-print(f"Return Code: {ping['Return Code']}")
+if "Error" in ping:
+    print(f"Ping Error: {ping['Error']}")
+else:
+    print(ping["Ping Output"])
+    print(f"Return Code: {ping['Return Code']}")
 
 print("\n========== NETWORK INTERFACES ==========")
 for name, details in interfaces.items():
