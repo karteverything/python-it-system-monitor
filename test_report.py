@@ -22,3 +22,9 @@ with open(report_filename, "w") as file:
     file.write("System monitoring report created successfully.\n")
 
 print(f"Report saved to: {report_filename}")
+
+with open(report_filename, "r") as file:
+    content = file.read()
+    
+print("\n========== REPORT CONTENTS ==========")
+print(content)
