@@ -8,5 +8,5 @@ def generate_report(
         interfaces,
         website
     ):
-    print("Generating system report...")
+    print("\nGenerating system report...")
     
