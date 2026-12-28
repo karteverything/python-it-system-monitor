@@ -25,8 +25,12 @@ def generate_report(
         file.write(f"Report Generated: {timestamp}\n\n")
 
         file.write("========== SYSTEM INFORMATION ==========\n")  
-
         for key, value in system.items():
+            file.write(f"{key}: {value}\n")
+
+
+        file.write("\n========== CPU INFORMATION ==========\n")
+        for key, value in cpu.items():
             file.write(f"{key}: {value}\n")
 
     print(f"Report saved to: {report_filename}")
