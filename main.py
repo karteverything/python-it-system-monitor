@@ -10,6 +10,7 @@ from network import (
 )
 
 from websites import check_website
+from report import generate_report
 
 system = get_system_info()
 cpu = get_cpu_info()
@@ -58,3 +59,5 @@ for name, details in interfaces.items():
 print("\n========== WEBSITE MONITORING ==========")
 for key, value in website.items():
     print(f"{key}: {value}")
+
+generate_report(system, cpu, memory, disk)
