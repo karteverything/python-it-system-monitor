@@ -60,4 +60,13 @@ print("\n========== WEBSITE MONITORING ==========")
 for key, value in website.items():
     print(f"{key}: {value}")
 
-generate_report(system, cpu, memory, disk)
+generate_report(
+    system,
+    cpu,
+    memory,
+    disk,
+    internet,
+    ping,
+    interfaces,
+    website
+)
