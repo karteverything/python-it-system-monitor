@@ -1,0 +1,9 @@
+from datetime import datetime
+
+with open("test_report.txt", "w") as file:
+    file.write("PYTHON IT SYSTEM MONITOR\n")
+    file.write("=========================\n")
+    file.write("My first system monitoring report.\n")
+
+print("Report generated successfully!")
+
