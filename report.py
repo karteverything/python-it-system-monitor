@@ -36,24 +36,10 @@ def generate_report(
         file.write("========================\n")
         file.write(f"Report Generated: {timestamp}\n\n")
 
-        file.write("========== SYSTEM INFORMATION ==========\n")
-        if "Error" in system:
-            file.write(f"System Information Error: {system['Error']}\n")
-        else:
-            for key, value in system.items():
-                file.write(f"{key}: {value}\n")
-
-        file.write("\n========== CPU INFORMATION ==========\n")
-        for key, value in cpu.items():
-            file.write(f"{key}: {value}\n")
-
-        file.write("\n========== MEMORY INFORMATION ==========\n")
-        for key, value in memory.items():
-            file.write(f"{key}: {value}\n")
-
-        file.write("\n========== DISK INFORMATION ==========\n")
-        for key, value in disk.items():
-            file.write(f"{key}: {value}\n")
+        write_section(file, "SYSTEM INFORMATION", system)
+        write_section(file, "CPU INFORMATION", cpu)
+        write_section(file, "MEMORY INFORMATION", memory)
+        write_section(file, "DISK INFORMATION", disk)
 
         file.write("\n========== NETWORK CONNECTIVITY ==========\n")
         if internet:
@@ -75,8 +61,6 @@ def generate_report(
             file.write(f"Is Up: {details['Is Up']}\n")
             file.write(f"IPv4 Addresses: {details['IPv4 Addresses']}\n")
 
-        file.write("\n========== WEBSITE MONITORING ==========\n")
-        for key, value in website.items():
-            file.write(f"{key}: {value}\n")
+        write_section(file, "WEBSITE MONITORING", website)
 
     print(f"Report saved to: {report_filename}")
