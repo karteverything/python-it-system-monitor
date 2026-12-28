@@ -1,6 +1,12 @@
-def generate_report(system, cpu, memory, disk):
+def generate_report(
+        system,
+        cpu, 
+        memory, 
+        disk,
+        internet,
+        ping,
+        interfaces,
+        website
+    ):
     print("Generating system report...")
-    print(system)
-    print(cpu)
-    print(memory)
-    print(disk)
+    
