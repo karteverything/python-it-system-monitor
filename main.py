@@ -48,10 +48,13 @@ for key, value in disk.items():
     print(f"{key}: {value}")
 
 print("\n========== NETWORK CONNECTIVITY ==========")
-if internet:
-    print("Internet Connection: Available")
+if isinstance(internet, bool):
+    if internet:
+        print("Internet Connection: Available")
+    else: 
+        print("Internet Connection: Unavailable")
 else: 
-    print("Internet Connection: Unavailable")
+    print(f"Internet Connection Error: {internet['Error']}")
 
 print("\n========== PING TEST ==========")
 print(f"Hostname: {ping['Hostname']}")
