@@ -47,8 +47,11 @@ def generate_report(
 
         file.write("\n========== PING TEST ==========\n")
         file.write(f"Hostname: {ping['Hostname']}\n")
-        file.write(ping["Ping Output"])
-        file.write(f"\nReturn Code: {ping['Return Code']}\n")
+        if "Error" in ping:
+            file.write(f"Ping Error: {ping['Error']}\n")
+        else:
+            file.write(ping["Ping Output"])
+            file.write(f"\nReturn Code: {ping['Return Code']}\n")
 
         file.write("\n========== NETWORK INTERFACES ==========\n")
         for name, details in interfaces.items():
