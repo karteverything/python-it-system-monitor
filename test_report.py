@@ -13,3 +13,12 @@ print(f"Timestamp: {timestamp}")
 
 os.makedirs("reports", exist_ok=True)
 print("Report folder is ready!")
+
+report_filename = f"reports/system_report_{timestamp}.txt"
+with open(report_filename, "w") as file:
+    file.write("PYTHON IT SYSTEM MONITOR\n")
+    file.write("========================\n")
+    file.write(f"Report Generated: {timestamp}\n")
+    file.write("System monitoring report created successfully.\n")
+
+print(f"Report saved to: {report_filename}")
