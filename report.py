@@ -36,4 +36,8 @@ def generate_report(
         for key, value in memory.items():
             file.write(f"{key}: {value}\n")
 
+        file.write("\n========== DISK INFORMATION ==========\n")
+        for key, value in disk.items():
+            file.write(f"{key}: {value}\n")
+
     print(f"Report saved to: {report_filename}")
