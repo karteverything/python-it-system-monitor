@@ -16,10 +16,9 @@ def generate_report(
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
     os.makedirs("reports", exist_ok=True)
-
     report_filename = f"reports/system_report_{timestamp}.txt"
 
-    with open(report_filename, "w") as file:
+    with open(report_filename, "w", encoding="utf-8") as file:
         file.write("PYTHON IT SYSTEM MONITOR\n")
         file.write("========================\n")
         file.write(f"Report Generated: {timestamp}\n\n")
