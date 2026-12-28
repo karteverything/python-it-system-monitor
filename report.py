@@ -40,4 +40,10 @@ def generate_report(
         for key, value in disk.items():
             file.write(f"{key}: {value}\n")
 
+        file.write("\n========== NETWORK CONNECTIVITY ==========\n")
+        if internet:
+            file.write("Internet Connection: Available\n")
+        else:
+            file.write("Internet Connection: Unavailable\n")
+
     print(f"Report saved to: {report_filename}")
