@@ -1,0 +1,7 @@
+
+========== SYSTEM INFORMATION ==========
+Computer Name: kQt
+Operating System: Windows 11
+
+========== CPU INFORMATION ==========
+Error: Unable to retrieve CPU information.
