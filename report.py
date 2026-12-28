@@ -1,6 +1,19 @@
 import os
 from datetime import datetime
 
+def write_section(file, title, data):
+    file.write(f"\n========== {title} ==========\n")
+
+    if isinstance(data, dict) and "Error" in data:
+        file.write(f"Error: {data['Error']}\n")
+
+    elif isinstance(data, dict):
+        for key, value in data.items():
+            file.write(f"{key}: {value}\n")
+
+    else:
+        file.write(f"{data}\n")
+
 def generate_report(
         system,
         cpu, 
