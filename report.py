@@ -51,4 +51,11 @@ def generate_report(
         file.write(ping["Ping Output"])
         file.write(f"\nReturn Code: {ping['Return Code']}\n")
 
+        file.write("\n========== NETWORK INTERFACES ==========\n")
+
+        for name, details in interfaces.items():
+            file.write(f"\nInterface: {name}\n")
+            file.write(f"Is Up: {details['Is Up']}\n")
+            file.write(f"IPv4 Addresses: {details['IPv4 Addresses']}\n")
+
     print(f"Report saved to: {report_filename}")
