@@ -12,7 +12,7 @@ from network import (
 from websites import check_website
 from report import generate_report
 
-def sately_run(function, *args):
+def safely_run(function, *args):
     try:
         return function(*args)
 
@@ -22,15 +22,14 @@ def sately_run(function, *args):
             "Error": str(error)
         }
 
-system = get_system_info()
-cpu = get_cpu_info()
-memory = get_memory_info()
-disk = get_disk_info()
-internet = check_internet_connection()
-ping = ping_host("google.com")
-interfaces = get_network_interfaces()
-
-website = check_website("https://www.google.com")
+system = safely_run(get_system_info)
+cpu = safely_run(get_cpu_info)
+memory = safely_run(get_memory_info)
+disk = safely_run(get_disk_info)
+internet = safely_run(check_internet_connection)
+ping = safely_run(ping_host, "google.com")
+interfaces = safely_run(get_network_interfaces)
+website = safely_run(check_website, "https://www.google.com")
 
 print("\n========== SYSTEM INFORMATION ==========")
 for key, value in system.items():
