@@ -1,4 +1,0 @@
-PYTHON IT SYSTEM MONITOR
-========================
-Report Generated: 2026-12-28_11-05-55
-System monitoring report created successfully.

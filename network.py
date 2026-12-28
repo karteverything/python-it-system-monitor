@@ -3,18 +3,31 @@ import socket
 import psutil
 
 def ping_host(hostname):
-    result = subprocess.run(
-        ["ping", "-n", "4", hostname],
-        capture_output=True,
-        text=True,
-        timeout=15
-    )
+    try:
+        result = subprocess.run(
+                ["ping", "-n", "4", hostname],
+                capture_output=True,
+                text=True,
+                timeout=15
+            )
+        
+        return {
+            "Hostname": hostname,
+            "Ping Output": result.stdout,
+            "Return Code": result.returncode
+        }
+    
+    except subprocess.TimeoutExpired:
+        return {
+            "Hostname": hostname,
+            "Error": "Ping request time out."
+        }
 
-    return {
-        "Hostname": hostname,
-        "Ping Output": result.stdout,
-        "Return Code": result.returncode
-    }
+    except OSError as error:
+        return {
+            "Hostname": hostname,
+            "Error": str(error)
+        }
 
 def get_network_interfaces():
     interfaces = psutil.net_if_addrs()
