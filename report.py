@@ -46,4 +46,9 @@ def generate_report(
         else:
             file.write("Internet Connection: Unavailable\n")
 
+        file.write("\n========== PING TEST ==========\n")
+        file.write(f"Hostname: {ping['Hostname']}\n")
+        file.write(ping["Ping Output"])
+        file.write(f"\nReturn Code: {ping['Return Code']}\n")
+
     print(f"Report saved to: {report_filename}")
