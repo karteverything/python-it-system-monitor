@@ -143,7 +143,7 @@ This project was developed as a practical learning exercise to strengthen my und
 
 ## Author
 
-**Karteverything**
+**KArtEverything**
 
 GitHub: [@karteverything](https://github.com/karteverything)
 
